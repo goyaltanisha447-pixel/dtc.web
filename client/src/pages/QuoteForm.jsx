@@ -85,7 +85,7 @@ export default function QuoteForm({ setCurrentPage }) {
     }
 
     try {
-      const res = await fetch('http://localhost:5000/api/service-requests', {
+      const res = await fetch('/api/service-requests', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

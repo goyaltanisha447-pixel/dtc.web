@@ -15,7 +15,7 @@ export default function Orders({ setCurrentPage, setSelectedProductId }) {
     setLoading(true);
     setErrorMsg('');
     
-    fetch(`http://localhost:5000/api/orders?name=${encodeURIComponent(userName)}`)
+    fetch(`/api/orders?name=${encodeURIComponent(userName)}`)
       .then((res) => {
         if (!res.ok) {
           throw new Error('Failed to retrieve your orders list.');

@@ -192,7 +192,7 @@ export default function Home({ setCurrentPage, setSelectedProductId }) {
 
   // Fetch mock product details
   useEffect(() => {
-    fetch('http://localhost:5000/api/products')
+    fetch('/api/products')
       .then(r => r.json())
       .then(setProducts)
       .catch(() => {});

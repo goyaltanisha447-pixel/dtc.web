@@ -22,7 +22,7 @@ export default function Details({ productId, setCurrentPage, setSelectedProductI
     setIsLoading(true);
 
     // Fetch product details
-    fetch(`http://localhost:5000/api/products/${productId}`)
+    fetch(`/api/products/${productId}`)
       .then(res => res.json())
       .then(data => {
         setProduct(data);
@@ -31,7 +31,7 @@ export default function Details({ productId, setCurrentPage, setSelectedProductI
         addToRecentlyViewed(data); // Log product visit
         
         // Fetch related products
-        return fetch(`http://localhost:5000/api/products?subcategory=${data.subcategoryId}`);
+        return fetch(`/api/products?subcategory=${data.subcategoryId}`);
       })
       .then(res => res.json())
       .then(data => {
@@ -50,7 +50,7 @@ export default function Details({ productId, setCurrentPage, setSelectedProductI
     if (!customerName.trim() || !comment.trim()) return;
 
     try {
-      const response = await fetch('http://localhost:5000/api/reviews', {
+      const response = await fetch('/api/reviews', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

@@ -70,7 +70,7 @@ export default function Support({ setCurrentPage }) {
     setSubmitResult(null);
 
     try {
-      const res = await fetch('http://localhost:5000/api/complaints', {
+      const res = await fetch('/api/complaints', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
@@ -97,7 +97,7 @@ export default function Support({ setCurrentPage }) {
     setTrackResult(null);
 
     try {
-      const res = await fetch(`http://localhost:5000/api/complaints/${ticketId}`);
+      const res = await fetch(`/api/complaints/${ticketId}`);
       if (!res.ok) throw new Error('Complaint not found');
 
       const data = await res.json();

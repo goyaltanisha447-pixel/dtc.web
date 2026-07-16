@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useStore } from '../store/useStore';
 import { MessageSquare, X, Send, RotateCcw, ShoppingCart, ArrowRight, Bot, User, HelpCircle } from 'lucide-react';
 
@@ -54,23 +54,23 @@ export default function Chatbot({ setCurrentPage, setSelectedProductId }) {
 
       try {
         if (lower.includes('handle') || lower.includes('pull') || lower.includes('closer') || lower.includes('hinge') || lower.includes('hardware') || lower.includes('bracket')) {
-          const res = await fetch('http://localhost:5000/api/products?category=building-hardware');
+          const res = await fetch('/api/products?category=building-hardware');
           if (res.ok) products = await res.json();
           reply = 'Here are some premium Building Hardware options available in our Secunderabad showroom. You can view specifications or add to cart:';
         } else if (lower.includes('pipe') || lower.includes('valve') || lower.includes('fitting') || lower.includes('pvc') || lower.includes('cpvc')) {
-          const res = await fetch('http://localhost:5000/api/products?category=pipes');
+          const res = await fetch('/api/products?category=pipes');
           if (res.ok) products = await res.json();
           reply = 'We offer industrial-grade PVC and CPVC pipes & fittings by Astral and Ashirvad. Check these matches:';
         } else if (lower.includes('solar') || lower.includes('panel') || lower.includes('renewable') || lower.includes('enersol')) {
-          const res = await fetch('http://localhost:5000/api/products?vendor=CVR_ENERSOL');
+          const res = await fetch('/api/products?vendor=CVR_ENERSOL');
           if (res.ok) products = await res.json();
           reply = 'CVR Enersol provides premium solar energy products and grid installations. Check out these services:';
         } else if (lower.includes('safe') || lower.includes('locker') || lower.includes('vault') || lower.includes('digital locker')) {
-          const res = await fetch('http://localhost:5000/api/products?category=lockers');
+          const res = await fetch('/api/products?category=lockers');
           if (res.ok) products = await res.json();
           reply = 'Secure your home or commercial space with our smart electronic safes:';
         } else if (lower.includes('wire') || lower.includes('cable') || lower.includes('switch') || lower.includes('switchgear') || lower.includes('mcb')) {
-          const res = await fetch('http://localhost:5000/api/products?search=cables'); // fall back search
+          const res = await fetch('/api/products?search=cables'); // fall back search
           if (res.ok) {
             const data = await res.json();
             products = data.filter(p => p.subcategoryId.includes('wire') || p.subcategoryId.includes('swg'));
@@ -84,7 +84,7 @@ export default function Chatbot({ setCurrentPage, setSelectedProductId }) {
           reply = 'Yes! We offer a **10% wholesale discount** on quantities of 10+ and a **20% contractor discount** on quantities of 50+. Simply add items to the cart and submit your inquiry!';
         } else {
           // Standard search
-          const res = await fetch(`http://localhost:5000/api/products?search=${encodeURIComponent(text)}`);
+          const res = await fetch(`/api/products?search=${encodeURIComponent(text)}`);
           if (res.ok) {
             const matches = await res.json();
             if (matches.length > 0) {

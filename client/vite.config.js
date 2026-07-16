@@ -12,5 +12,11 @@ export default defineConfig({
     port: 5174,
     host: true,
     allowedHosts: ['.ngrok-free.dev', '.ngrok.io', 'princess-maverick-acetone.ngrok-free.dev'],
+    proxy: {
+      '/api': {
+        target: 'http://localhost:5000',
+        changeOrigin: true,
+      }
+    }
   }
 })

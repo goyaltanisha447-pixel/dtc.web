@@ -27,7 +27,7 @@ export default function Tracking({ setCurrentPage }) {
 
     try {
       // Query physical DTC order endpoint
-      const response = await fetch(`http://localhost:5000/api/orders/${queryId.trim().toUpperCase()}`);
+      const response = await fetch(`/api/orders/${queryId.trim().toUpperCase()}`);
       if (response.ok) {
         const data = await response.json();
         setOrderData({ type: 'order', ...data });

@@ -195,7 +195,7 @@ export default function Catalog({ setCurrentPage, setSelectedProductId }) {
 
   // Fetch categories
   useEffect(() => {
-    fetch('http://localhost:5000/api/categories')
+    fetch('/api/categories')
       .then(res => res.json())
       .then(data => {
         setCategories(data);
@@ -230,7 +230,7 @@ export default function Catalog({ setCurrentPage, setSelectedProductId }) {
   // Load products based on query filters (excluding category/subcategory for client-side count calculations & instant filtering)
   useEffect(() => {
     setIsLoading(true);
-    let query = `http://localhost:5000/api/products?`;
+    let query = `/api/products?`;
     
     if (selectedBrand) {
       query += `&brand=${encodeURIComponent(selectedBrand)}`;

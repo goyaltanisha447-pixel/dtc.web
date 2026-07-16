@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useStore } from '../store/useStore';
 import { Lock, CreditCard, ShieldCheck, CheckCircle2, ChevronRight, FileText, Printer, ArrowLeft, AlertTriangle } from 'lucide-react';
 
@@ -101,7 +101,7 @@ export default function Checkout({ setCurrentPage, setSelectedProductId }) {
         paymentStatus: 'SUCCESS'
       };
 
-      const res = await fetch('http://localhost:5000/api/orders', {
+      const res = await fetch('/api/orders', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

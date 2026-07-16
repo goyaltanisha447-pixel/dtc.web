@@ -42,7 +42,7 @@ export default function Header({ setCurrentPage, setSelectedProductId, currentPa
     if (searchQuery.trim().length < 2) { setSuggestions([]); return; }
     const t = setTimeout(async () => {
       try {
-        const r = await fetch(`http://localhost:5000/api/products?search=${encodeURIComponent(searchQuery)}`);
+        const r = await fetch(`/api/products?search=${encodeURIComponent(searchQuery)}`);
         if (r.ok) setSuggestions((await r.json()).slice(0, 8));
       } catch {}
     }, 220);

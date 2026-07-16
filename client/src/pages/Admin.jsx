@@ -16,19 +16,19 @@ export default function Admin({ setCurrentPage }) {
   const fetchAdminData = async () => {
     setLoading(true);
     try {
-      const ordersRes = await fetch('http://localhost:5000/api/admin/orders');
+      const ordersRes = await fetch('/api/admin/orders');
       if (ordersRes.ok) {
         const ordersData = await ordersRes.json();
         setOrders(ordersData);
       }
 
-      const servicesRes = await fetch('http://localhost:5000/api/admin/services');
+      const servicesRes = await fetch('/api/admin/services');
       if (servicesRes.ok) {
         const servicesData = await servicesRes.json();
         setServiceRequests(servicesData);
       }
 
-      const complaintsRes = await fetch('http://localhost:5000/api/admin/complaints');
+      const complaintsRes = await fetch('/api/admin/complaints');
       if (complaintsRes.ok) {
         const complaintsData = await complaintsRes.json();
         setComplaints(complaintsData);
@@ -42,7 +42,7 @@ export default function Admin({ setCurrentPage }) {
 
   const updateOrderStatus = async (orderId, newStatus) => {
     try {
-      const response = await fetch(`http://localhost:5000/api/admin/orders/${orderId}`, {
+      const response = await fetch(`/api/admin/orders/${orderId}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json'
@@ -59,7 +59,7 @@ export default function Admin({ setCurrentPage }) {
 
   const updatePaymentStatus = async (orderId, newStatus) => {
     try {
-      const response = await fetch(`http://localhost:5000/api/admin/orders/${orderId}`, {
+      const response = await fetch(`/api/admin/orders/${orderId}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json'
@@ -76,7 +76,7 @@ export default function Admin({ setCurrentPage }) {
 
   const updateServiceStatus = async (reqId, newStatus) => {
     try {
-      const response = await fetch(`http://localhost:5000/api/admin/services/${reqId}`, {
+      const response = await fetch(`/api/admin/services/${reqId}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json'
@@ -96,7 +96,7 @@ export default function Admin({ setCurrentPage }) {
 
   const updateComplaintStatus = async (complaintId, newStatus) => {
     try {
-      const response = await fetch(`http://localhost:5000/api/admin/complaints/${complaintId}`, {
+      const response = await fetch(`/api/admin/complaints/${complaintId}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json'
