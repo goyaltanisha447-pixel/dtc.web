@@ -1,0 +1,10 @@
+node_modules/
+client/node_modules/
+.env
+dist/
+client/dist/
+*.log
+.system_generated/
+.agents/
+.tempmediaStorage/
+prisma/dev.db-journal

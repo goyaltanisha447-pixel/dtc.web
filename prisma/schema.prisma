@@ -1,0 +1,95 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Category {
+  id            String        @id
+  name          String
+  icon          String
+  division      String        // "dtc" | "cvr"
+  subcategories Subcategory[]
+}
+
+model Subcategory {
+  id         String    @id
+  name       String
+  categoryId String
+  category   Category  @relation(fields: [categoryId], references: [id])
+  products   Product[]
+}
+
+model Product {
+  id            String      @id
+  name          String
+  slug          String      @unique
+  price         Float
+  discountPrice Float?
+  stock         Int
+  unit          String      // e.g. "pcs", "meters"
+  brand         String
+  images        String      // Comma-separated image URLs
+  specs         String      // JSON string of parameter-value pairs
+  vendor        String      // "DTC" | "CVR_ENERSOL"
+  listingType   String      // "PRODUCT" | "SERVICE"
+  subcategoryId String
+  subcategory   Subcategory @relation(fields: [subcategoryId], references: [id])
+  reviews       Review[]
+}
+
+model Review {
+  id               String   @id @default(uuid())
+  productId        String
+  product          Product  @relation(fields: [productId], references: [id])
+  customerName     String
+  rating           Int
+  comment          String
+  images           String   // Comma-separated review photos
+  verifiedPurchase Boolean  @default(true)
+  createdAt        DateTime @default(now())
+}
+
+model Order {
+  id            String   @id // e.g. "DTC-840192"
+  items         String   // JSON string representing cart items
+  customerName  String
+  customerPhone String
+  customerEmail String
+  address       String
+  paymentStatus String   // "PENDING", "SUCCESS", "FAILED"
+  paymentId     String?
+  gstClaimed    Boolean
+  gstCompany    String?
+  gstNumber     String?
+  orderStatus   String   // "PLACED", "PACKED", "SHIPPED", "DELIVERED"
+  createdAt     DateTime @default(now())
+}
+
+model ServiceRequest {
+  id              String   @id @default(uuid())
+  name            String
+  phone           String
+  pincode         String
+  serviceType     String
+  propertyDetails String
+  budgetRange     String
+  preferredDate   String?
+  status          String   // "NEW", "CONTACTED", "QUOTED", "CONVERTED"
+  createdAt       DateTime @default(now())
+}
+
+model Complaint {
+  id           String   @id
+  customerName String
+  phone        String
+  email        String?
+  orderId      String?
+  issueType    String
+  description  String
+  status       String   @default("OPEN")
+  createdAt    DateTime @default(now())
+}

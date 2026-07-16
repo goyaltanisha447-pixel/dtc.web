@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+/* Force class-based dark mode only, preventing system media queries from inverting text to white */
+@variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light !important;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #0f172a !important; /* Force slate-900 text globally */
+  
+  /* Premium Boutique Soft Yellow / Vanilla Grid + Radial Ambient Glow Background */
+  background-color: #fef8d5;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(13, 148, 136, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 90% 80%, rgba(249, 87, 56, 0.08) 0%, transparent 45%),
+    linear-gradient(rgba(226, 232, 240, 0.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(226, 232, 240, 0.4) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+}
+
+/* Ensure headings and paragraphs default to dark slate text */
+h1, h2, h3, h4, h5, h6, p, span, a, button, label, input, select, textarea {
+  color: inherit;
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Glassmorphism utility */
+.glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.glass-header {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+/* Scanning laser animation for Razorpay simulation */
+@keyframes scan {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(200px); }
+  100% { transform: translateY(0); }
+}
+.animate-scan {
+  animation: scan 2.5s ease-in-out infinite;
+}
+
+/* Slowly shifting gradient animation for header top strip */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.animate-gradient-shift {
+  animation: gradient-shift 5s ease infinite;
+}
+
+/* Print media query for tax invoices */
+@media print {
+  body {
+    background: white !important;
+    color: #0f172a !important;
+  }
+  header, footer, button, .no-print, #chatbot-root, .whatsapp-float, .fixed, .absolute {
+    display: none !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .printable-invoice, .printable-invoice * {
+    visibility: visible;
+  }
+  .printable-invoice {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none !important;
+    box-shadow: none !important;
+    background: white !important;
+    padding: 0 !important;
+  }
+}

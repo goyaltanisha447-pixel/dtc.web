@@ -1,0 +1,1280 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Drisha Trading Company (DTC) - Your one-stop B2B solution for building hardware, steel, wood, CCTV security, power backups, and CVR Enersol electrical installations.">
+    <title>Drisha Trading Company | DTC Hardware & CVR Enersol Electrical Solutions</title>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. LOGIN GATE PORTAL OVERLAY -->
+    <div class="login-gate-overlay" id="login-gate-overlay">
+        <!-- STEP A: PORTAL ROLE SELECTOR -->
+        <div class="login-gate-card" id="portal-select-card">
+            <div class="login-logo-wrap">
+                <div class="logo-image-card" style="background: #fff; border-radius: 50%; padding: 0.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: center; width: 110px; height: 110px; transform: scale(1.1);">
+                    <svg viewBox="0 0 100 105" width="95" height="100" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Bulb outline -->
+                        <circle cx="50" cy="40" r="17" fill="none" stroke="#0f766e" stroke-width="3" />
+                        <path d="M 37 51 C 39 56, 41 59, 43 59 L 57 59 C 59 59, 61 56, 63 51" fill="none" stroke="#0f766e" stroke-width="3" />
+                        <!-- Filament stems -->
+                        <path d="M 50 59 L 50 47 M 50 47 L 41 42 M 50 47 L 59 42 M 50 47 L 50 31 M 50 53 L 43 50 M 50 53 L 57 50" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" />
+                        <!-- Filament nodes -->
+                        <circle cx="41" cy="42" r="2.5" fill="#0f766e" />
+                        <circle cx="59" cy="42" r="2.5" fill="#0f766e" />
+                        <circle cx="50" cy="31" r="2.5" fill="#0f766e" />
+                        <circle cx="43" cy="50" r="2" fill="#0f766e" />
+                        <circle cx="57" cy="50" r="2" fill="#0f766e" />
+                        <!-- Red base lines -->
+                        <path d="M 43 64 L 57 64 M 45 68 L 55 68 M 47 72 L 53 72" fill="none" stroke="#f95738" stroke-width="2.5" stroke-linecap="round" />
+                        <!-- Swooshes -->
+                        <path d="M 28 35 C 23 48, 30 65, 48 70 C 65 75, 78 60, 75 42" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" />
+                        <path d="M 38 22 C 24 30, 20 48, 32 60 C 44 72, 65 68, 70 50" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" />
+                        <path d="M 55 18 C 70 22, 78 40, 68 56 C 58 72, 38 68, 32 50" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round" />
+                        <!-- DTC Text inside SVG -->
+                        <text x="50" y="85" font-family="'Outfit', sans-serif" font-weight="900" font-size="13" text-anchor="middle" letter-spacing="0.5">
+                            <tspan fill="#ec4899">D</tspan><tspan fill="#1e3a8a">T</tspan><tspan fill="#0d9488">C</tspan>
+                        </text>
+                        <!-- Divider Line -->
+                        <line x1="28" y1="89" x2="72" y2="89" stroke="#1e3a8a" stroke-width="0.75" />
+                        <circle cx="50" cy="89" r="1.5" fill="#ec4899" />
+                        <!-- Slogan -->
+                        <text x="50" y="96" font-family="'Inter', sans-serif" font-weight="800" font-size="4" text-anchor="middle" letter-spacing="0.25" fill="#1e3a8a">YOUR NEEDS, OUR SERVICES.</text>
+                    </svg>
+                </div>
+                <h2>Drisha Trading Company</h2>
+                <p class="brand-sub" style="font-weight:800; font-size:0.75rem; letter-spacing:0.15em;">YOUR NEEDS, OUR SERVICES</p>
+            </div>
+            
+            <p class="subtitle" style="text-align: center; margin-bottom: 1rem;">Welcome! Please select your portal access option.</p>
+
+            <div class="portal-options-grid">
+                <button type="button" class="btn-portal-option" onclick="selectPortalRole('customer')">
+                    <i class="fas fa-shopping-bag portal-opt-icon" style="color: var(--accent-teal);"></i>
+                    <div class="portal-opt-text">
+                        <strong>Customer / Contractor</strong>
+                        <span>Browse building hardware, electrical & solar showroom</span>
+                    </div>
+                </button>
+                
+                <button type="button" class="btn-portal-option" onclick="selectPortalRole('admin')">
+                    <i class="fas fa-user-shield portal-opt-icon" style="color: var(--accent-coral);"></i>
+                    <div class="portal-opt-text">
+                        <strong>Admin Operations</strong>
+                        <span>Manage order inquiries, stock levels, and service requests</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- STEP B: ADMIN LOGIN FORM -->
+        <div class="login-gate-card" id="admin-login-card" style="display: none;">
+            <div class="login-logo-wrap">
+                <div class="logo-image-card" style="background: #fff; border-radius: 50%; padding: 0.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: center; width: 110px; height: 110px; transform: scale(1.1);">
+                    <svg viewBox="0 0 100 105" width="95" height="100" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Bulb outline -->
+                        <circle cx="50" cy="40" r="17" fill="none" stroke="#0f766e" stroke-width="3" />
+                        <path d="M 37 51 C 39 56, 41 59, 43 59 L 57 59 C 59 59, 61 56, 63 51" fill="none" stroke="#0f766e" stroke-width="3" />
+                        <!-- Filament stems -->
+                        <path d="M 50 59 L 50 47 M 50 47 L 41 42 M 50 47 L 59 42 M 50 47 L 50 31 M 50 53 L 43 50 M 50 53 L 57 50" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" />
+                        <!-- Filament nodes -->
+                        <circle cx="41" cy="42" r="2.5" fill="#0f766e" />
+                        <circle cx="59" cy="42" r="2.5" fill="#0f766e" />
+                        <circle cx="50" cy="31" r="2.5" fill="#0f766e" />
+                        <circle cx="43" cy="50" r="2" fill="#0f766e" />
+                        <circle cx="57" cy="50" r="2" fill="#0f766e" />
+                        <!-- Red base lines -->
+                        <path d="M 43 64 L 57 64 M 45 68 L 55 68 M 47 72 L 53 72" fill="none" stroke="#f95738" stroke-width="2.5" stroke-linecap="round" />
+                        <!-- Swooshes -->
+                        <path d="M 28 35 C 23 48, 30 65, 48 70 C 65 75, 78 60, 75 42" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" />
+                        <path d="M 38 22 C 24 30, 20 48, 32 60 C 44 72, 65 68, 70 50" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" />
+                        <path d="M 55 18 C 70 22, 78 40, 68 56 C 58 72, 38 68, 32 50" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round" />
+                        <!-- DTC Text inside SVG -->
+                        <text x="50" y="85" font-family="'Outfit', sans-serif" font-weight="900" font-size="13" text-anchor="middle" letter-spacing="0.5">
+                            <tspan fill="#ec4899">D</tspan><tspan fill="#1e3a8a">T</tspan><tspan fill="#0d9488">C</tspan>
+                        </text>
+                        <!-- Divider Line -->
+                        <line x1="28" y1="89" x2="72" y2="89" stroke="#1e3a8a" stroke-width="0.75" />
+                        <circle cx="50" cy="89" r="1.5" fill="#ec4899" />
+                        <!-- Slogan -->
+                        <text x="50" y="96" font-family="'Inter', sans-serif" font-weight="800" font-size="4" text-anchor="middle" letter-spacing="0.25" fill="#1e3a8a">YOUR NEEDS, OUR SERVICES.</text>
+                    </svg>
+                </div>
+                <h2>DTC Admin Control</h2>
+                <p class="brand-sub" style="font-weight:800; font-size:0.75rem; letter-spacing:0.15em;">SECURE ADMINISTRATOR ACCESS</p>
+            </div>
+            
+            <p class="subtitle">Please verify your administrator password to access operations control dashboard.</p>
+
+            <form id="login-form" onsubmit="handleLoginSubmit(event)">
+                <div class="login-input-group" style="margin-bottom: 1rem; display: none;">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" value="admin">
+                </div>
+                <div class="login-input-group" style="margin-bottom: 1.5rem;">
+                    <label for="login-password">Admin Password *</label>
+                    <input type="password" id="login-password" required placeholder="••••••••">
+                </div>
+                
+                <div style="display: flex; gap: 0.75rem;">
+                    <button type="button" class="btn-guest-enter" onclick="goBackToPortalSelect()" style="flex: 1; margin: 0; background: var(--secondary-bg); color: var(--text-main); border: 1px solid var(--card-border);">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <button type="submit" class="btn-login-submit" style="flex: 2; margin: 0;">
+                        <i class="fas fa-right-to-bracket"></i> Sign In
+                    </button>
+                </div>
+            </form>
+
+            <span class="admin-passcode-error" id="login-error-msg" style="text-align: center; display: none;">Invalid admin password!</span>
+            
+            <div class="login-hints-box" style="text-align: center; margin-top: 0.5rem;">
+                💡 Default passcode is <code>admin123</code>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. SPLASH LOGO LOADER SCREEN -->
+    <div class="splash-loader-overlay" id="splash-loader-overlay" style="display: none;">
+        <div class="splash-logo-container" style="background: #fff; border-radius: 50%; padding: 0.75rem; box-shadow: 0 10px 40px rgba(0,0,0,0.08); margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; width: 120px; height: 120px; transform: scale(1.1);">
+            <svg viewBox="0 0 100 105" width="105" height="110" xmlns="http://www.w3.org/2000/svg">
+                <!-- Bulb outline -->
+                <circle class="draw-path" cx="50" cy="40" r="17" pathLength="1" stroke="#0f766e" stroke-width="3" style="animation-duration: 2s;" />
+                <path class="draw-path" d="M 37 51 C 39 56, 41 59, 43 59 L 57 59 C 59 59, 61 56, 63 51" pathLength="1" stroke="#0f766e" stroke-width="3" style="animation-duration: 2s;" />
+                <!-- Filament stems -->
+                <path class="draw-path" d="M 50 59 L 50 47 M 50 47 L 41 42 M 50 47 L 59 42 M 50 47 L 50 31 M 50 53 L 43 50 M 50 53 L 57 50" pathLength="1" stroke="#0f766e" stroke-width="2" style="animation-duration: 2.2s; animation-delay: 0.2s;" />
+                <!-- Filament nodes -->
+                <circle class="draw-path" cx="41" cy="42" r="2.5" pathLength="1" stroke="#0f766e" stroke-width="1.5" fill="#0f766e" style="animation-duration: 1s; animation-delay: 1.2s;" />
+                <circle class="draw-path" cx="59" cy="42" r="2.5" pathLength="1" stroke="#0f766e" stroke-width="1.5" fill="#0f766e" style="animation-duration: 1s; animation-delay: 1.2s;" />
+                <circle class="draw-path" cx="50" cy="31" r="2.5" pathLength="1" stroke="#0f766e" stroke-width="1.5" fill="#0f766e" style="animation-duration: 1s; animation-delay: 1.2s;" />
+                <circle class="draw-path" cx="43" cy="50" r="2" pathLength="1" stroke="#0f766e" stroke-width="1.5" fill="#0f766e" style="animation-duration: 1s; animation-delay: 1.2s;" />
+                <circle class="draw-path" cx="57" cy="50" r="2" pathLength="1" stroke="#0f766e" stroke-width="1.5" fill="#0f766e" style="animation-duration: 1s; animation-delay: 1.2s;" />
+                <!-- Red base lines -->
+                <path class="draw-path" d="M 43 64 L 57 64 M 45 68 L 55 68 M 47 72 L 53 72" pathLength="1" stroke="#f95738" stroke-width="2.5" style="animation-duration: 1.5s; animation-delay: 0.5s;" />
+                <!-- Swooshes -->
+                <path class="draw-path" d="M 28 35 C 23 48, 30 65, 48 70 C 65 75, 78 60, 75 42" pathLength="1" stroke="#0d9488" stroke-width="2" style="animation-duration: 2.5s; animation-delay: 0.3s;" />
+                <path class="draw-path" d="M 38 22 C 24 30, 20 48, 32 60 C 44 72, 65 68, 70 50" pathLength="1" stroke="#d97706" stroke-width="2" style="animation-duration: 2.5s; animation-delay: 0.6s;" />
+                <path class="draw-path" d="M 55 18 C 70 22, 78 40, 68 56 C 58 72, 38 68, 32 50" pathLength="1" stroke="#ec4899" stroke-width="2" style="animation-duration: 2.5s; animation-delay: 0.9s;" />
+                <!-- DTC Text with drawing delay -->
+                <text class="draw-path" x="50" y="85" font-family="'Outfit', sans-serif" font-weight="900" font-size="13" text-anchor="middle" letter-spacing="0.5" stroke="#1e3a8a" stroke-width="0.5" fill="none" pathLength="1" style="animation-duration: 1.5s; animation-delay: 1.4s;">
+                    DTC
+                </text>
+            </svg>
+        </div>
+        <div class="splash-spinner-ring"></div>
+        <span class="splash-loading-text" id="splash-loading-text">Configuring gateway...</span>
+    </div>
+
+
+    <!-- 3. CUSTOMER APPLICATION VIEW WRAPPER -->
+    <div id="customer-app-wrapper" style="display: none;">
+        <!-- Header / Navbar -->
+        <header class="glass-nav-effect">
+            <div class="container navbar">
+                <div class="logo-container">
+                    <div style="background: #fff; border-radius: 50%; padding: 0.15rem; box-shadow: 0 4px 10px rgba(0,0,0,0.05); display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; flex-shrink:0;">
+                        <svg viewBox="0 0 100 105" width="38" height="40" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Bulb outline -->
+                            <circle cx="50" cy="40" r="17" fill="none" stroke="#0f766e" stroke-width="3" />
+                            <path d="M 37 51 C 39 56, 41 59, 43 59 L 57 59 C 59 59, 61 56, 63 51" fill="none" stroke="#0f766e" stroke-width="3" />
+                            <!-- Filament stems -->
+                            <path d="M 50 59 L 50 47 M 50 47 L 41 42 M 50 47 L 59 42 M 50 47 L 50 31 M 50 53 L 43 50 M 50 53 L 57 50" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" />
+                            <!-- Filament nodes -->
+                            <circle cx="41" cy="42" r="2.5" fill="#0f766e" />
+                            <circle cx="59" cy="42" r="2.5" fill="#0f766e" />
+                            <circle cx="50" cy="31" r="2.5" fill="#0f766e" />
+                            <circle cx="43" cy="50" r="2" fill="#0f766e" />
+                            <circle cx="57" cy="50" r="2" fill="#0f766e" />
+                            <!-- Red base lines -->
+                            <path d="M 43 64 L 57 64 M 45 68 L 55 68 M 47 72 L 53 72" fill="none" stroke="#f95738" stroke-width="2.5" stroke-linecap="round" />
+                            <!-- Swooshes -->
+                            <path d="M 28 35 C 23 48, 30 65, 48 70 C 65 75, 78 60, 75 42" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" />
+                            <path d="M 38 22 C 24 30, 20 48, 32 60 C 44 72, 65 68, 70 50" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" />
+                            <path d="M 55 18 C 70 22, 78 40, 68 56 C 58 72, 38 68, 32 50" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round" />
+                            <!-- DTC Text inside SVG -->
+                            <text x="50" y="85" font-family="'Outfit', sans-serif" font-weight="900" font-size="13" text-anchor="middle" letter-spacing="0.5">
+                                <tspan fill="#ec4899">D</tspan><tspan fill="#1e3a8a">T</tspan><tspan fill="#0d9488">C</tspan>
+                            </text>
+                        </svg>
+                    </div>
+                    <div class="brand-name">
+                        <span>Drisha TRADING</span>
+                        <span class="brand-sub">COMPANY</span>
+                    </div>
+                </div>
+                <!-- 2. TOP MIDDLE SEARCH BAR -->
+                <div class="header-search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="header-search-input" placeholder="Search showroom products..." oninput="handleHeaderSearch(this.value)">
+                    <div class="search-autocomplete-results" id="search-autocomplete-results"></div>
+                </div>
+
+                <ul class="nav-links">
+                    <li class="nav-item active"><a href="#home">Home</a></li>
+                    <li class="nav-item"><a href="#categories">Categories</a></li>
+                    <li class="nav-item"><a href="#catalog">Products</a></li>
+                    <li class="nav-item"><a href="#about">About</a></li>
+                    <li class="nav-item"><a href="#contact">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button class="btn-contact" onclick="location.href='#contact'">Call Us</button>
+                    <button class="btn-inquire-trigger" id="sidebar-trigger">
+                        <i class="fas fa-file-invoice"></i>
+                        <span>Inquiry list</span>
+                    </button>
+                    
+                    <!-- USER PROFILE DROPDOWN MENU -->
+                    <div class="profile-menu-container" id="profile-menu-container">
+                        <button class="btn-profile-trigger" onclick="toggleProfileDropdown(event)">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="profile-user-name">User</span>
+                            <i class="fas fa-chevron-down" style="font-size: 0.7rem; opacity: 0.7;"></i>
+                        </button>
+                        <div class="profile-dropdown-menu" id="profile-dropdown-menu">
+                            <div class="profile-dropdown-header">
+                                <span class="profile-role-badge" id="dropdown-role-badge">User Role</span>
+                                <strong id="dropdown-user-display">contractor@Drishatrading.com</strong>
+                            </div>
+                            <hr>
+                            <a href="#wishlist" class="profile-menu-item" onclick="openWishlistModal(event)">
+                                <i class="fas fa-heart" style="color:var(--accent-coral);"></i>
+                                <span>My Wishlist</span>
+                                <span class="profile-badge-count" id="wishlist-badge" style="display:none;">0</span>
+                            </a>
+                            <a href="#settings" class="profile-menu-item" onclick="openSettingsModal(event)">
+                                <i class="fas fa-sliders" style="color:var(--accent-teal);"></i>
+                                <span>Account Settings</span>
+                            </a>
+                            <a href="#orders" class="profile-menu-item" onclick="location.href='#inquiry-sidebar'; document.getElementById('inquiry-sidebar').classList.add('open'); closeProfileDropdown(); event.preventDefault();">
+                                <i class="fas fa-file-invoice" style="color:var(--accent-teal);"></i>
+                                <span>Inquiry List</span>
+                            </a>
+                            <a href="#track" class="profile-menu-item" onclick="openTrackingModal(); closeProfileDropdown(); event.preventDefault();">
+                                <i class="fas fa-truck-fast" style="color:var(--accent-teal);"></i>
+                                <span>Track Order</span>
+                            </a>
+                            <hr>
+                            <a href="#" class="profile-menu-item logout" onclick="logoutUser(event)">
+                                <i class="fas fa-right-from-bracket"></i>
+                                <span>Sign Out</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="menu-toggle" onclick="document.getElementById('inquiry-sidebar').classList.add('open')">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <!-- Amazon-Style Category Sub-nav -->
+            <div class="category-subnav">
+                <div class="container subnav-container">
+                    <button class="subnav-all-btn" onclick="openAllCategoriesMenu()">
+                        <i class="fas fa-bars"></i>
+                        <span>All Categories</span>
+                    </button>
+                    <div class="subnav-links" id="subnav-links-container">
+                        <!-- Loaded dynamically by app.js -->
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-glow"></div>
+            <div class="hero-glow-left"></div>
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-tagline-wrap">
+                        <span class="hero-tagline-dot"></span>
+                        <span class="hero-tagline">One-Stop Solution For All Your Essentials</span>
+                    </div>
+                    <h1 class="hero-title">
+                        <span class="brand-text">Drisha TRADING</span>
+                        <span class="accent-text">COMPANY</span>
+                    </h1>
+                    <p class="hero-desc">
+                        All hardware materials & interior solutions for construction & home requirements. Partnering with <strong>CVR Enersol</strong> to deliver solar energy, heating systems, and electrical distribution.
+                    </p>
+                    <div class="hero-ctas">
+                        <button class="btn-primary" onclick="document.getElementById('catalog').scrollIntoView();">
+                            <span>Explore Catalog</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button class="btn-secondary" onclick="document.getElementById('contact').scrollIntoView();">
+                            <span>Contact Store</span>
+                        </button>
+                    </div>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-val">19</span>
+                            <span class="stat-lbl">Product Divisions</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-val">100%</span>
+                            <span class="stat-lbl">Genuine Brands</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-val">Fast</span>
+                            <span class="stat-lbl">Response Rate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Self-Drawing Blueprint Animation Panel -->
+                <div class="hero-visual">
+                    <div class="drawing-panel">
+                        <svg class="hero-drawing-svg" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+                            <!-- House Contour Outline -->
+                            <path class="draw-path p-house" d="M 50 280 L 50 160 L 250 50 L 450 160 L 450 280 Z" pathLength="1" />
+                            <!-- Ground Plane wires -->
+                            <path class="draw-path p-ground" d="M 30 280 L 470 280 M 250 280 L 250 310 M 235 310 L 265 310 M 240 315 L 260 315 M 245 320 L 255 320" pathLength="1" />
+                            <!-- Solar panels on roof line art -->
+                            <path class="draw-path p-solar" d="M 270 70 L 410 130 M 300 80 L 400 125 M 330 90 L 390 120 M 270 70 L 330 90 M 410 130 L 390 120" pathLength="1" />
+                            
+                            <!-- Circuit Nodes (Growing Dots) -->
+                            <circle class="draw-dot d-1" cx="130" cy="190" r="7" />
+                            <circle class="draw-dot d-2" cx="370" cy="220" r="7" />
+                            <circle class="draw-dot d-3" cx="250" cy="130" r="7" />
+                            
+                            <!-- Circuit paths linking components -->
+                            <path class="draw-path p-circuit-1" d="M 130 190 L 90 190 L 90 130" pathLength="1" />
+                            <!-- Security Camera Outline -->
+                            <path class="draw-path p-cam" d="M 75 110 L 105 110 L 105 125 L 75 125 Z M 105 117 L 120 110 L 120 125 Z M 80 128 L 85 135 L 95 135 L 100 128" pathLength="1" />
+                            
+                            <!-- Circuit path linking to refrigerator -->
+                            <path class="draw-path p-circuit-2" d="M 370 220 L 410 220 L 410 235" pathLength="1" />
+                            <!-- Refrigerator appliance line art -->
+                            <path class="draw-path p-ref" d="M 395 235 L 425 235 L 425 275 L 395 275 Z M 395 250 L 425 250 M 400 242 L 400 247 M 400 258 L 400 265" pathLength="1" />
+                            
+                            <!-- Circuit path linking lighting -->
+                            <path class="draw-path p-circuit-3" d="M 250 130 L 250 85" pathLength="1" />
+                            <!-- Light Bulb Outline -->
+                            <path class="draw-path p-bulb" d="M 240 85 C 240 70, 260 70, 260 85 C 260 92, 255 95, 253 98 L 253 103 L 247 103 L 247 98 C 245 95, 240 92, 240 85 Z M 244 106 L 256 106 M 247 109 L 253 109" />
+                            
+                            <!-- Large DTC Logo drawing dynamically in the center (Blueprint version) -->
+                             <g transform="translate(175, 140)">
+                                 <!-- Bulb outline -->
+                                 <circle class="draw-path p-logo-d" cx="50" cy="40" r="17" pathLength="1" style="stroke-width:2;" />
+                                 <path class="draw-path p-logo-d" d="M 37 51 C 39 56, 41 59, 43 59 L 57 59 C 59 59, 61 56, 63 51" pathLength="1" style="stroke-width:2;" />
+                                 <!-- Filament stems -->
+                                 <path class="draw-path p-logo-d" d="M 50 59 L 50 47 M 50 47 L 41 42 M 50 47 L 59 42 M 50 47 L 50 31 M 50 53 L 43 50 M 50 53 L 57 50" pathLength="1" style="stroke-width:1.5;" />
+                                 <!-- Filament nodes -->
+                                 <circle class="draw-dot" cx="41" cy="42" r="2.5" />
+                                 <circle class="draw-dot" cx="59" cy="42" r="2.5" />
+                                 <circle class="draw-dot" cx="50" cy="31" r="2.5" />
+                                 <circle class="draw-dot" cx="43" cy="50" r="2" />
+                                 <circle class="draw-dot" cx="57" cy="50" r="2" />
+                                 <!-- Base lines -->
+                                 <path class="draw-path p-logo-t" d="M 43 64 L 57 64 M 45 68 L 55 68 M 47 72 L 53 72" pathLength="1" style="stroke-width:2;" />
+                                 <!-- Swooshes -->
+                                 <path class="draw-path p-logo-d" d="M 28 35 C 23 48, 30 65, 48 70 C 65 75, 78 60, 75 42" pathLength="1" style="stroke-width:1.5;" />
+                                 <path class="draw-path p-logo-t" d="M 38 22 C 24 30, 20 48, 32 60 C 44 72, 65 68, 70 50" pathLength="1" style="stroke-width:1.5;" />
+                                 <path class="draw-path p-logo-c" d="M 55 18 C 70 22, 78 40, 68 56 C 58 72, 38 68, 32 50" pathLength="1" style="stroke-width:1.5;" />
+                                 <!-- DTC text outline -->
+                                 <text class="draw-path p-logo-t" x="50" y="85" font-family="'Outfit', sans-serif" font-weight="900" font-size="13" text-anchor="middle" letter-spacing="0.5" stroke-width="0.75" fill="none" pathLength="1">DTC</text>
+                             </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand Values Grid -->
+        <div class="brand-values">
+            <div class="container values-grid">
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-award"></i></div>
+                    <span class="value-title">Quality Products</span>
+                    <span class="value-desc">Certified Grade A materials</span>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-handshake"></i></div>
+                    <span class="value-title">Reliable Service</span>
+                    <span class="value-desc">Hassle-free B2B supply</span>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-boxes-packing"></i></div>
+                    <span class="value-title">Complete Solutions</span>
+                    <span class="value-desc">End-to-end procurement</span>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-shield-halved"></i></div>
+                    <span class="value-title">Trust & Safety</span>
+                    <span class="value-desc">Secure payment and delivery</span>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-house-laptop"></i></div>
+                    <span class="value-title">Smart Living</span>
+                    <span class="value-desc">Hi-tech locks & security setup</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Showcase Section -->
+        <section id="categories" class="categories-showcase">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">Department Showcase</span>
+                    <h2 class="section-title">Explore Our 19 Integrated Categories</h2>
+                    <p class="section-desc">Toggle between Drisha Trading Company's hardware/structural supplies and CVR Enersol's smart electrical/renewable solutions.</p>
+                </div>
+
+                <!-- Division Switcher Tab Buttons -->
+                <div class="division-tabs">
+                    <button class="div-tab-btn active dtc-tab" id="tab-dtc" onclick="switchDivision('dtc')">
+                        <i class="fas fa-hammer"></i>
+                        <span>DTC Hardware & Security</span>
+                    </button>
+                    <button class="div-tab-btn cvr-tab" id="tab-cvr" onclick="switchDivision('cvr')">
+                        <i class="fas fa-solar-panel"></i>
+                        <span>CVR Enersol Smart Energy</span>
+                    </button>
+                </div>
+
+                <!-- Categories Grid (Dynamic render via Division selection) -->
+                <div class="categories-grid" id="categories-showcase-grid">
+                    <!-- Loaded dynamically by app.js based on selected Division -->
+                </div>
+
+                <!-- Service Area Pincode Checker Widget -->
+                <div class="pincode-checker-widget">
+                    <div class="pincode-title-wrap">
+                        <h4>CVR Installation Area Checker</h4>
+                        <p>Check if your Hyderabad pincode is serviceable for electrical and solar installations.</p>
+                    </div>
+                    <div class="pincode-input-group">
+                        <input type="text" id="pincode-input" placeholder="E.g. 500067" maxlength="6">
+                        <button class="btn-check-pin" onclick="checkPincode()">Check Area</button>
+                    </div>
+                </div>
+                <div class="container" style="text-align: center;">
+                    <span class="pincode-result-message" id="pincode-result"></span>
+                </div>
+
+                <!-- Before / After Solar Install comparison slider -->
+                <div class="slider-showcase-container" id="solar-compare-slider" style="display:none;">
+                    <div class="before-after-img before-img"></div>
+                    <div class="before-after-img after-img" id="after-img-clip"></div>
+                    <span class="slider-label label-before">Empty Roof</span>
+                    <span class="slider-label label-after">CVR Solar Grid Installed</span>
+                    <div class="slider-bar-line" id="slider-bar-line"></div>
+                    <div class="slider-handle-badge" id="slider-handle-badge"><i class="fas fa-arrows-left-right"></i></div>
+                    <input type="range" min="0" max="100" value="50" class="slider-handle-control" id="slider-control" oninput="adjustBeforeAfterSlider(this.value)">
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Catalog Section -->
+        <section id="catalog" class="catalog-section">
+            <div class="container catalog-layout-box">
+                <div class="section-header">
+                    <span class="section-label">Inventory Showroom</span>
+                    <h2 class="section-title">Explore Our Integrated Catalog</h2>
+                    <p class="section-desc">Search, filter by department, and build a customized Quote Inquiry List to send directly to Bablu Sharma.</p>
+                </div>
+
+                <!-- Sticky Filter and Search Bar -->
+                <div class="filter-bar glass-effect">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Search products, brands, specs...">
+                    </div>
+
+                    <div class="category-pills" id="category-pills">
+                        <!-- Dynamic rendering in app.js -->
+                    </div>
+
+                    <button class="advanced-filter-toggle-btn" id="filter-toggle-btn" onclick="toggleAdvancedFilters()">
+                        <span>Advanced Filters</span>
+                        <i class="fas fa-sliders"></i>
+                    </button>
+
+                    <div class="sort-box" style="margin-left: 0.5rem;">
+                        <select id="sort-selector" onchange="renderProducts()" style="padding: 0.5rem 0.75rem; border: 1px solid var(--card-border); border-radius: var(--border-radius-sm); background: var(--primary-bg); color: var(--text-main); font-weight: 600; cursor: pointer; outline: none; font-size:0.8rem;">
+                            <option value="default">Sort: Featured</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="name-asc">Alphabetical: A-Z</option>
+                        </select>
+                    </div>
+
+                    <span class="results-info" id="results-count">Showing 0 products</span>
+                </div>
+
+                <!-- Collapsible Faceted Advanced Filter Panel -->
+                <div class="advanced-filters-panel" id="advanced-filters-panel">
+                    <div class="filter-group">
+                        <label for="filter-brand">Select Brand</label>
+                        <select id="filter-brand" onchange="renderProducts()">
+                            <option value="all">All Brands</option>
+                            <!-- Loaded dynamically -->
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-finish">Material / Finish</label>
+                        <select id="filter-finish" onchange="renderProducts()">
+                            <option value="all">All Finishes</option>
+                            <!-- Loaded dynamically -->
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-price">Max Price Limit (INR)</label>
+                        <select id="filter-price" onchange="renderProducts()">
+                            <option value="all">No Limit</option>
+                            <option value="2000">Under ₹2,00,000 (Install)</option>
+                            <option value="5000">Under ₹5,000</option>
+                            <option value="20000">Under ₹20,000</option>
+                        </select>
+                    </div>
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="filter-stock" onchange="renderProducts()">
+                        <label for="filter-stock" style="color: var(--text-main); font-weight: 600; cursor: pointer;">In-Stock Only</label>
+                    </div>
+                </div>
+
+                <!-- Recently Viewed Products Strip -->
+                <div class="recently-viewed-box" id="recently-viewed-box" style="display:none; margin-top:4rem;">
+                    <div style="border-top:1px solid var(--card-border); padding-top:2.5rem; margin-bottom:1.5rem;">
+                        <span class="section-label" style="font-size:0.75rem;">Your browsing history</span>
+                        <h3 style="font-family:'Outfit', sans-serif; font-size:1.25rem; color:var(--text-main); margin-top:0.25rem;">Recently Viewed Products</h3>
+                    </div>
+                    <div class="recently-viewed-rail" id="recently-viewed-rail" style="display:flex; gap:1rem; overflow-x:auto; padding:0.5rem 0.2rem;">
+                        <!-- Loaded dynamically in app.js -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Contact & Map Section -->
+        <section id="contact" class="contact-section">
+            <div class="container contact-grid">
+                <div class="contact-info-wrap">
+                    <div class="section-header" style="text-align: left; margin-bottom: 2rem;">
+                        <span class="section-label">Connect With Us</span>
+                        <h2 class="section-title">Visit Our Stores or Request Info</h2>
+                        <p class="section-desc">Get in touch with Bablu Sharma for immediate price quotes, discount structures, and delivery times in Hyderabad.</p>
+                    </div>
+
+                    <div class="contact-card-custom glass-effect">
+                        <div class="contact-meta-header">
+                            <span class="contact-gst">GSTIN: 36DYCPS9656B1Z2</span>
+                            <h3 class="contact-name-main">Bablu Sharma</h3>
+                            <span class="contact-name-sub">Proprietor, Drisha Trading Company</span>
+                        </div>
+
+                        <!-- Phone Row -->
+                        <div class="contact-item-row">
+                            <div class="contact-icon-box">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="contact-row-content">
+                                <h5>Phone Numbers</h5>
+                                <p><a href="tel:+918121611555">+91 81216 11555</a></p>
+                                <p><a href="tel:+917075076464">+91 70750 76464</a></p>
+                            </div>
+                        </div>
+
+                        <!-- Email Row -->
+                        <div class="contact-item-row">
+                            <div class="contact-icon-box">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-row-content">
+                                <h5>Email Address</h5>
+                                <p><a href="mailto:Drishatradingcom@outlook.com">Drishatradingcom@outlook.com</a></p>
+                            </div>
+                        </div>
+
+                        <!-- Address Row -->
+                        <div class="contact-item-row">
+                            <div class="contact-icon-box">
+                                <i class="fas fa-location-dot"></i>
+                            </div>
+                            <div class="contact-row-content">
+                                <h5>Office Address</h5>
+                                <p>H.No. 1-007, Angadipet, Petbasheerabad, Medchal Road, Hyderabad, Telangana - 500067</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map and Form Wrapper -->
+                <div class="map-form-container">
+                    <!-- Google Maps (Styled Dark) -->
+                    <div class="map-card">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3804.887229562725!2d78.49089531189445!3d17.51290239922253!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9b0222a76f27%3A0xe541e24bc3b28b6d!2sPetbasheerabad%2C%20Quthbullapur%2C%20Hyderabad%2C%20Telangana%20500067!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+
+                    <!-- Quick Contact Form -->
+                    <div class="quick-inquiry-box glass-effect">
+                        <h4>Direct Shop Inquiry</h4>
+                        <form id="quick-contact-form">
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="c-name">Full Name *</label>
+                                    <input type="text" id="c-name" required placeholder="E.g. Rajesh Kumar">
+                                </div>
+                                <div class="input-group">
+                                    <label for="c-phone">Phone Number *</label>
+                                    <input type="tel" id="c-phone" required placeholder="E.g. 9876543210">
+                                </div>
+                            </div>
+                            <div class="input-group" style="margin-bottom: 1rem;">
+                                <label for="c-email">Email Address (Optional)</label>
+                                <input type="email" id="c-email" placeholder="E.g. rajesh@gmail.com">
+                            </div>
+                            <div class="input-group" style="margin-bottom: 1.5rem;">
+                                <label for="c-message">What products do you need?</label>
+                                <textarea id="c-message" rows="3" placeholder="Describe your steel, wood, hardware or safety camera requirements..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-submit-inquiry" style="background: var(--gradient-primary); box-shadow: 0 4px 12px var(--accent-teal-glow);">
+                                <i class="fab fa-whatsapp"></i>
+                                <span>Send Details to Store</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="about-section">
+            <div class="container about-grid">
+                <div class="about-content">
+                    <span class="section-label">Our Story</span>
+                    <h2 class="section-title">Drisha Trading Company & CVR Enersol</h2>
+                    <p class="about-lead">Empowering Hyderabad's homes and commercial buildings with robust hardware supplies and smart renewable energy installations.</p>
+                    <p class="about-text">
+                        Founded in Hyderabad, Drisha Trading Company (DTC) started with a clear vision: to become the ultimate one-stop B2B and B2C supplier for construction hardware, high-security safes, plywood boards, and surveillance networks. Under the stewardship of Bablu Sharma, we have earned a reputation for reliability, quality sourcing, and competitive trade pricing.
+                    </p>
+                    <p class="about-text">
+                        Recognizing the growing need for green, smart infrastructure, we partner with <strong>CVR Enersol</strong> to offer residential electrical solutions, space/water heat pumps, EV charging ports, and grid-connected rooftop solar networks. Together, we deliver a unified, premium product catalog alongside certified engineering services.
+                    </p>
+                    
+                    <div class="about-features">
+                        <div class="about-feature-item">
+                            <i class="fas fa-check-double text-teal"></i>
+                            <div>
+                                <strong>One-Stop Convenience</strong>
+                                <p>Procure building timber, locks, wires, and solar arrays from a single verified supplier.</p>
+                            </div>
+                        </div>
+                        <div class="about-feature-item">
+                            <i class="fas fa-certificate text-teal"></i>
+                            <div>
+                                <strong>Certified Brands</strong>
+                                <p>Authorized reseller of Greenply, Havells, Luminous, Yale, and Tata Structura.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About visual achievements grid -->
+                <div class="about-visual-grid">
+                    <div class="achieve-card glass-effect">
+                        <span class="achieve-num">10+</span>
+                        <span class="achieve-label">Years of Trust</span>
+                    </div>
+                    <div class="achieve-card glass-effect">
+                        <span class="achieve-num">5K+</span>
+                        <span class="achieve-label">Satisfied Clients</span>
+                    </div>
+                    <div class="achieve-card glass-effect">
+                        <span class="achieve-num">150+</span>
+                        <span class="achieve-label">Projects Completed</span>
+                    </div>
+                    <div class="about-quote-box glass-effect">
+                        <i class="fas fa-quote-left quote-icon-c"></i>
+                        <p class="quote-text">"Our goal is not just selling hardware, but building lasting safety and energy structures for the local community."</p>
+                        <span class="quote-author">- Bablu Sharma, Proprietor</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div style="background: #fff; border-radius: 50%; padding: 0.15rem; box-shadow: 0 4px 10px rgba(0,0,0,0.05); display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; flex-shrink:0;">
+                            <svg viewBox="0 0 100 105" width="38" height="40" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Bulb outline -->
+                                <circle cx="50" cy="40" r="17" fill="none" stroke="#0f766e" stroke-width="3" />
+                                <path d="M 37 51 C 39 56, 41 59, 43 59 L 57 59 C 59 59, 61 56, 63 51" fill="none" stroke="#0f766e" stroke-width="3" />
+                                <!-- Filament stems -->
+                                <path d="M 50 59 L 50 47 M 50 47 L 41 42 M 50 47 L 59 42 M 50 47 L 50 31 M 50 53 L 43 50 M 50 53 L 57 50" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" />
+                                <!-- Filament nodes -->
+                                <circle cx="41" cy="42" r="2.5" fill="#0f766e" />
+                                <circle cx="59" cy="42" r="2.5" fill="#0f766e" />
+                                <circle cx="50" cy="31" r="2.5" fill="#0f766e" />
+                                <circle cx="43" cy="50" r="2" fill="#0f766e" />
+                                <circle cx="57" cy="50" r="2" fill="#0f766e" />
+                                <!-- Red base lines -->
+                                <path d="M 43 64 L 57 64 M 45 68 L 55 68 M 47 72 L 53 72" fill="none" stroke="#f95738" stroke-width="2.5" stroke-linecap="round" />
+                                <!-- Swooshes -->
+                                <path d="M 28 35 C 23 48, 30 65, 48 70 C 65 75, 78 60, 75 42" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" />
+                                <path d="M 38 22 C 24 30, 20 48, 32 60 C 44 72, 65 68, 70 50" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" />
+                                <path d="M 55 18 C 70 22, 78 40, 68 56 C 58 72, 38 68, 32 50" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round" />
+                                <!-- DTC Text inside SVG -->
+                                <text x="50" y="85" font-family="'Outfit', sans-serif" font-weight="900" font-size="13" text-anchor="middle" letter-spacing="0.5">
+                                    <tspan fill="#ec4899">D</tspan><tspan fill="#1e3a8a">T</tspan><tspan fill="#0d9488">C</tspan>
+                                </text>
+                            </svg>
+                        </div>
+                        <div class="brand-name">
+                            <span>Drisha TRADING</span>
+                            <span class="brand-sub">COMPANY</span>
+                        </div>
+                    </div>
+                    <p>One-stop B2B solution for construction materials, building hardware, steel, wood, surveillance systems, power backups, and CVR Enersol smart electrical/solar installations in Hyderabad.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Sections</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="#home">Home Banner</a></li>
+                        <li><a href="#categories">Our Portfolios</a></li>
+                        <li><a href="#catalog">Interactive Catalog</a></li>
+                        <li><a href="#contact">Location & Hours</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h4>Store Office</h4>
+                    <div class="footer-contact-info">
+                        <div>
+                            <i class="fas fa-location-dot"></i>
+                            <span>Petbasheerabad, Medchal Road, Hyderabad - 500067</span>
+                        </div>
+                        <div>
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+91 81216 11555</span>
+                        </div>
+                        <div>
+                            <i class="fas fa-envelope"></i>
+                            <span>Drishatradingcom@outlook.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container footer-bottom">
+                <span>&copy; 2026 Drisha Trading Company. All Rights Reserved.</span>
+                <div class="footer-socials">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="https://wa.me/918121611555" target="_blank" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Floating Cart Badge Trigger Button -->
+        <button class="floating-inquiry-btn" id="floating-cart-btn">
+            <i class="fas fa-file-invoice"></i>
+            <span class="badge-count" id="cart-badge" style="display: none;">0</span>
+        </button>
+
+        <!-- Floating Cart Sidebar / Drawer -->
+        <div class="inquiry-sidebar" id="inquiry-sidebar">
+            <div class="sidebar-header">
+                <h3 class="sidebar-title">
+                    <i class="fas fa-file-lines" style="color: var(--accent-teal);"></i>
+                    <span>Inquiry List</span>
+                </h3>
+                <button class="sidebar-close" id="sidebar-close">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-body">
+                <!-- Empty state -->
+                <div class="cart-empty" id="cart-empty">
+                    <i class="fas fa-folder-open"></i>
+                    <p>Your inquiry list is empty.<br>Browse our showroom and add items to request pricing.</p>
+                </div>
+
+                <!-- Selected items -->
+                <div class="cart-items-list" id="cart-items-list" style="display: none;">
+                    <!-- Loaded dynamically -->
+                </div>
+
+                <!-- Customer Inquiry Form -->
+                <div class="inquiry-form-wrap" id="inquiry-form-container" style="display: none;">
+                    <!-- Bulk Tier Banner alerts -->
+                    <div class="bulk-tiers-banner" id="bulk-tiers-banner">
+                        <i class="fas fa-circle-info" style="margin-top: 0.15rem;"></i>
+                        <div>
+                            <strong>B2B Trade Pricing Active:</strong><br>
+                            • Buy 10+ items for a 10% wholesale discount.<br>
+                            • Buy 50+ items for a 20% contractor discount.
+                        </div>
+                    </div>
+
+                    <!-- CVR Service Quote Specific fields -->
+                    <div class="service-details-panel" id="cvr-service-panel">
+                        <h5><i class="fas fa-solar-panel"></i> CVR Service Details Needed</h5>
+                        <div class="input-group" style="margin-bottom: 0.5rem;">
+                            <label for="cvr-roof-size">Estimated Rooftop / Site Area (Sq Ft)</label>
+                            <input type="number" id="cvr-roof-size" placeholder="E.g. 1500">
+                        </div>
+                        <div class="input-group" style="margin-bottom: 0.5rem;">
+                            <label for="cvr-budget">Estimated Budget Range (INR)</label>
+                            <select id="cvr-budget">
+                                <option value="unspecified">Select budget option</option>
+                                <option value="under-2L">Under ₹2,00,000</option>
+                                <option value="2L-5L">₹2,00,000 - ₹5,00,000</option>
+                                <option value="above-5L">Above ₹5,00,000</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- GST Toggle Checkbox -->
+                    <div class="gst-invoice-checkbox-wrap">
+                        <input type="checkbox" id="gst-toggle" onchange="toggleGstForm(this.checked)">
+                        <label for="gst-toggle">Claim B2B GST Invoice?</label>
+                    </div>
+                    <div class="gst-form-fields" id="gst-form-fields">
+                        <div class="input-group">
+                            <label for="gst-company">Company Name</label>
+                            <input type="text" id="gst-company" placeholder="E.g. RK Construction">
+                        </div>
+                        <div class="input-group">
+                            <label for="gst-number">GSTIN Number</label>
+                            <input type="text" id="gst-number" placeholder="E.g. 36AAAAA0000A1Z0" maxlength="15">
+                        </div>
+                    </div>
+
+                    <h4>Inquiry Submission Form</h4>
+                    <form id="inquiry-form">
+                        <div class="input-group" style="margin-bottom: 0.75rem;">
+                            <label for="inq-name">Your Full Name *</label>
+                            <input type="text" id="inq-name" required placeholder="E.g. Rajesh Kumar">
+                        </div>
+                        <div class="input-group" style="margin-bottom: 0.75rem;">
+                            <label for="inq-phone">Contact Mobile Number *</label>
+                            <input type="tel" id="inq-phone" required placeholder="E.g. 9876543210">
+                        </div>
+                        <div class="input-group" style="margin-bottom: 1.25rem;">
+                            <label for="inq-message">Additional Requirements (Optional)</label>
+                            <textarea id="inq-message" rows="2" placeholder="E.g. Ask for bulk pricing..."></textarea>
+                        </div>
+
+                        <!-- Quantity discount calculation footer inside cart -->
+                        <div class="inq-total-row">
+                            <span>Items Total (Est.)</span>
+                            <div style="text-align: right;">
+                                <span class="inq-total-val" id="inq-total-val">₹0</span>
+                                <div class="savings-total-val" id="savings-total-val">Saved ₹0</div>
+                            </div>
+                        </div>
+                        
+                        <div class="checkout-actions-row">
+                            <button type="button" class="btn-razorpay-trigger" onclick="triggerRazorpayPayment()">
+                                <i class="fas fa-credit-card"></i>
+                                <span>Secure Checkout (Razorpay)</span>
+                            </button>
+                            <button type="submit" class="btn-submit-inquiry">
+                                <i class="fab fa-whatsapp"></i>
+                                <span>Send Inquiry via WhatsApp</span>
+                            </button>
+                            <button type="button" class="btn-guest-checkout" id="btn-guest-submit" onclick="submitGuestCheckout()">
+                                <i class="fas fa-user-tag"></i>
+                                <span>Guest Checkout Inquiry</span>
+                            </button>
+                        </div>
+
+                        <!-- Trust signals: GSTIN invoice validation and Payment provider logos -->
+                        <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.75rem; padding:0.5rem; background:rgba(0,0,0,0.02); border:1px dashed var(--card-border); border-radius:4px; text-align:center;">
+                            <span>DTC GSTIN: <strong>36DYCPS9656B1Z2</strong></span>
+                            <span style="display:block; font-size:0.7rem; color:var(--accent-teal); margin-top:0.15rem;"><i class="fas fa-check-circle"></i> 100% Tax Input Credit (ITC) Eligible Invoice</span>
+                        </div>
+                        <div class="checkout-trust-badges" style="display:flex; justify-content:center; gap:1rem; align-items:center; margin-top:1rem; opacity:0.7;">
+                            <i class="fas fa-shield-halved" style="color:var(--accent-teal); font-size:1.1rem;" title="Secure Connection"></i>
+                            <i class="fab fa-cc-visa" style="font-size:1.2rem;" title="Visa"></i>
+                            <i class="fab fa-cc-mastercard" style="font-size:1.2rem;" title="Mastercard"></i>
+                            <span style="font-size:0.7rem; font-weight:700; color:var(--text-muted); font-family:'Outfit';">RAZORPAY SECURE</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Details Modal -->
+        <div class="modal-overlay" id="modal-overlay">
+            <div class="modal-content">
+                <button class="modal-close" id="modal-close"><i class="fas fa-xmark"></i></button>
+                <div class="modal-grid">
+                    <div class="modal-gallery">
+                        <div class="modal-img-container">
+                            <img class="modal-img" id="modal-img" src="" alt="">
+                        </div>
+                        <!-- Return / Replacement Policy Tag -->
+                        <div style="display:flex; align-items:center; gap:0.5rem; margin-top:1rem; padding:0.5rem; background:rgba(0,0,0,0.02); border:1px solid var(--card-border); border-radius:4px; font-size:0.75rem; color:var(--text-main); font-weight:600;">
+                            <i class="fas fa-rotate-left" style="color:var(--accent-teal);"></i>
+                            <span>7-Day Return & Replacement Policy</span>
+                        </div>
+                    </div>
+                    <div class="modal-body">
+                        <span class="modal-cat" id="modal-cat">Category</span>
+                        <h3 class="modal-title" id="modal-title">Product Name</h3>
+                        <p class="modal-desc" id="modal-desc">Product description goes here.</p>
+                        
+                        <!-- Urgent Stock Count & Pincode Estimate Box -->
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; margin:1rem 0; padding:0.75rem; background:var(--primary-bg); border:1px solid var(--card-border); border-radius:var(--border-radius-sm);">
+                            <div id="modal-stock-status" style="font-size:0.8rem; font-weight:700;"></div>
+                            <div style="display:flex; gap:0.25rem; align-items:center;">
+                                <input type="text" id="modal-pincode-est" placeholder="Enter Pincode" style="width:100px; padding:0.3rem 0.5rem; font-size:0.75rem; border:1px solid var(--card-border); border-radius:4px; outline:none; height:30px;">
+                                <button type="button" onclick="calculateModalEstimate()" style="padding:0.3rem 0.6rem; font-size:0.75rem; border:none; border-radius:4px; background:var(--accent-teal); color:#fff; cursor:pointer; font-weight:600; height:30px;">Estimate</button>
+                            </div>
+                        </div>
+                        <div id="modal-delivery-estimate-result" style="font-size:0.75rem; font-weight:600; color:var(--accent-teal); margin-bottom:1rem; display:none;"></div>
+                        
+                        <h4 class="modal-features-title">Technical Specifications</h4>
+                        <table class="specs-table" id="modal-specs-table">
+                            <!-- Loaded dynamically -->
+                        </table>
+
+                        <!-- Verified Reviews -->
+                        <div class="product-reviews-box">
+                            <h4 class="modal-features-title" style="margin-bottom:0.75rem;"><i class="fas fa-star" style="color:#fb8c00;"></i> Customer Reviews</h4>
+                            <div id="modal-reviews-list">
+                                <!-- Loaded dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- "Bought Together" recommendation bundles -->
+                        <div class="bought-together-section" id="bought-together-section">
+                            <h4><i class="fas fa-boxes-packing" style="color: var(--accent-teal);"></i> Frequently Bought Together</h4>
+                            <div class="bundle-items-row" id="bundle-items-row">
+                                <!-- Loaded dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Razorpay Payment Simulator Modal Frame -->
+        <div class="pay-simulator-overlay" id="pay-simulator">
+            <div class="pay-simulator-card">
+                <div class="pay-sim-header">
+                    <span class="pay-sim-logo"><i class="fas fa-credit-card"></i> Razorpay</span>
+                    <span style="font-size:0.75rem; color:#777;">TEST MODE</span>
+                    <span class="pay-sim-amount" id="pay-sim-amount">₹0.00</span>
+                </div>
+                
+                <div class="pay-sim-progress-bar">
+                    <div class="pay-sim-progress-fill" id="pay-sim-progress"></div>
+                </div>
+
+                <div class="pay-sim-status" id="pay-sim-status">Connecting to Razorpay gateway...</div>
+                <i class="fas fa-circle-check pay-sim-success-icon" id="pay-sim-success-icon"></i>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 4. STANDALONE ADMIN OPERATIONS APP WRAPPER -->
+    <div id="admin-app-wrapper" style="display: none;">
+        <div class="admin-dashboard-card" id="admin-dashboard-card">
+            <div class="admin-dash-header">
+                <div class="admin-dash-title">
+                    <i class="fas fa-terminal" style="color: var(--accent-teal);"></i>
+                    <span>DTC + CVR Operations Control</span>
+                </div>
+                <!-- Admin Logout -->
+                <button class="btn-close-admin" onclick="logoutUser(event)" title="Sign Out Admin"><i class="fas fa-right-from-bracket"></i></button>
+            </div>
+
+            <div class="admin-dash-body">
+                <!-- Navigation Tabs -->
+                <div class="admin-dash-sidebar">
+                    <button class="admin-menu-item active" id="menu-dtc-orders" onclick="switchAdminSection('dtc-orders')">
+                        <i class="fas fa-hammer"></i>
+                        <span>DTC Orders</span>
+                    </button>
+                    <button class="admin-menu-item cvr-menu" id="menu-cvr-requests" onclick="switchAdminSection('cvr-requests')">
+                        <i class="fas fa-solar-panel"></i>
+                        <span>CVR Requests</span>
+                    </button>
+                    <button class="admin-menu-item" id="menu-stock" onclick="switchAdminSection('stock')">
+                        <i class="fas fa-triangle-exclamation"></i>
+                        <span>Low Stock Alert</span>
+                        <span class="admin-alert-badge" id="stock-alert-count">0</span>
+                    </button>
+                    <button class="admin-menu-item" id="menu-amc" onclick="switchAdminSection('amc')">
+                        <i class="fas fa-user-shield"></i>
+                        <span>Solar AMC Logs</span>
+                    </button>
+                    
+                    <button onclick="resetMockOrders()" style="margin-top:auto; padding:0.6rem; background:rgba(249,87,56,0.1); border:1px solid rgba(249,87,56,0.15); color:var(--accent-coral); font-size:0.8rem; border-radius:6px; cursor:pointer; font-weight:700;">
+                        <i class="fas fa-trash-can"></i> Reset Storage
+                    </button>
+                    <button onclick="logoutUser(event)" style="padding:0.6rem; background:rgba(13,148,136,0.1); border:1px solid rgba(13,148,136,0.15); color:var(--accent-teal); font-size:0.8rem; border-radius:6px; cursor:pointer; font-weight:700;">
+                        <i class="fas fa-right-from-bracket"></i> Log Out
+                    </button>
+                </div>
+
+                <!-- Dashboard Content Area -->
+                <div class="admin-dash-content">
+                    
+                    <!-- Section 1: DTC Orders -->
+                    <div class="admin-section active" id="sec-dtc-orders">
+                        <h3>DTC Hardware Orders & Inquiries</h3>
+                        <p>Customer inquiries submitted for hardware, plywood, CCTV surveillance, and power batteries.</p>
+                        
+                        <div class="admin-table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Customer</th>
+                                        <th>Phone</th>
+                                        <th>Inquiry Items</th>
+                                        <th>GST Invoice?</th>
+                                        <th>Est. Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-dtc-body">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: CVR Requests -->
+                    <div class="admin-section" id="sec-cvr-requests">
+                        <h3>CVR Enersol Service Quote Requests</h3>
+                        <p>Engineering requests submitted for solar panel, heat pump, and electrical distribution installations.</p>
+                        
+                        <div class="admin-table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Customer</th>
+                                        <th>Roof Area</th>
+                                        <th>Pincode</th>
+                                        <th>Budget Limit</th>
+                                        <th>Required Services</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-cvr-body">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Low Stock Alerts -->
+                    <div class="admin-section" id="sec-stock">
+                        <h3>Inventory Stock Level Warnings</h3>
+                        <p>Warehouse alert warnings for materials falling below safe reorder levels (less than 3 items).</p>
+                        
+                        <div class="admin-table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Product ID</th>
+                                        <th>Name</th>
+                                        <th>Category</th>
+                                        <th>Current Stock</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-stock-body">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Solar AMC Logs -->
+                    <div class="admin-section" id="sec-amc">
+                        <h3>Solar Annual Maintenance Contract (AMC) Schedules</h3>
+                        <p>Simulated maintenance logs and upcoming service notifications for CVR Enersol renewable customers.</p>
+                        
+                        <div class="admin-table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Client Name</th>
+                                        <th>Solar Capacity</th>
+                                        <th>Last Clean Date</th>
+                                        <th>Next Service Schedule</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Hyderabad Tech Park (Secunderabad)</td>
+                                        <td>150 kW On-Grid</td>
+                                        <td>15-Mar-2026</td>
+                                        <td>15-Sep-2026</td>
+                                        <td><span class="admin-stock-badge warning">Scheduled</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Bablu Sharma (DTC Residence)</td>
+                                        <td>5 kW Hybrid</td>
+                                        <td>20-Jan-2026</td>
+                                        <td>20-Jul-2026</td>
+                                        <td><span class="admin-stock-badge danger">Due in 30 Days</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Lotus Villas Colony Club</td>
+                                        <td>50 kW On-Grid</td>
+                                        <td>02-Jun-2026</td>
+                                        <td>02-Dec-2026</td>
+                                        <td><span class="admin-stock-badge warning">Scheduled</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist Modal Overlay -->
+    <div class="modal-overlay" id="wishlist-modal-overlay">
+        <div class="modal-content" style="max-width: 500px; padding: 2.5rem 2rem;">
+            <button class="modal-close" onclick="closeWishlistModal()"><i class="fas fa-xmark"></i></button>
+            <h3 style="font-family:'Outfit', sans-serif; font-size:1.4rem; margin-bottom:1rem; color:var(--text-main); display:flex; align-items:center; gap:0.5rem;">
+                <i class="fas fa-heart" style="color:var(--accent-coral);"></i>
+                <span>My Wishlist</span>
+            </h3>
+            <div id="wishlist-items-container" style="display:flex; flex-direction:column; gap:0.75rem; max-height:400px; overflow-y:auto; padding-right:0.25rem;">
+                <!-- Wishlist items loaded dynamically -->
+            </div>
+            <div id="wishlist-empty-state" style="text-align:center; padding:2rem 0; color:var(--text-muted);">
+                <i class="far fa-heart" style="font-size:3rem; opacity:0.15; margin-bottom:1rem; display:block;"></i>
+                <p>Your wishlist is empty.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Settings Modal Overlay -->
+    <div class="modal-overlay" id="settings-modal-overlay">
+        <div class="modal-content" style="max-width: 450px; padding: 2.5rem 2rem;">
+            <button class="modal-close" onclick="closeSettingsModal()"><i class="fas fa-xmark"></i></button>
+            <h3 style="font-family:'Outfit', sans-serif; font-size:1.4rem; margin-bottom:0.5rem; color:var(--text-main); display:flex; align-items:center; gap:0.5rem;">
+                <i class="fas fa-sliders" style="color:var(--accent-teal);"></i>
+                <span>Account Settings</span>
+            </h3>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:1.5rem;">Manage your store profile settings and session choices.</p>
+            
+            <div class="login-input-group" style="margin-bottom:1.25rem;">
+                <label for="settings-user-email">Email Address</label>
+                <input type="email" id="settings-user-email" value="contractor@Drishatrading.com">
+            </div>
+            
+            <div class="login-input-group" style="margin-bottom:1.5rem;">
+                <label for="settings-user-phone">Phone Number</label>
+                <input type="text" id="settings-user-phone" value="+91 98765 43210">
+            </div>
+            
+            <div style="display:flex; justify-content:flex-end; gap:0.75rem;">
+                <button type="button" onclick="closeSettingsModal()" style="padding:0.6rem 1.25rem; border:1px solid var(--card-border); border-radius:var(--border-radius-sm); background:transparent; color:var(--text-muted); font-weight:600; cursor:pointer;">Cancel</button>
+                <button type="button" onclick="saveSettings()" style="padding:0.6rem 1.25rem; border:none; border-radius:var(--border-radius-sm); background:var(--gradient-primary); color:#fff; font-weight:600; cursor:pointer;">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Tracking Modal Overlay -->
+    <div class="modal-overlay" id="tracking-modal-overlay">
+        <div class="modal-content" style="max-width: 500px; padding: 2.5rem 2rem;">
+            <button class="modal-close" onclick="closeTrackingModal()"><i class="fas fa-xmark"></i></button>
+            <h3 style="font-family:'Outfit', sans-serif; font-size:1.4rem; margin-bottom:0.5rem; color:var(--text-main); display:flex; align-items:center; gap:0.5rem;">
+                <i class="fas fa-truck-fast" style="color:var(--accent-teal);"></i>
+                <span>Track Inquiry / Order</span>
+            </h3>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:1.5rem;">Enter your Inquiry ID (e.g., DTC-171804) to view live progress status.</p>
+            
+            <div class="login-input-group" style="margin-bottom:1.25rem; display:flex; gap:0.5rem; align-items:flex-end;">
+                <div style="flex:1;">
+                    <label for="tracking-inquiry-id">Inquiry / Order ID</label>
+                    <input type="text" id="tracking-inquiry-id" placeholder="DTC-XXXXXX" style="width:100%;">
+                </div>
+                <button type="button" onclick="trackInquiry()" style="padding:0.75rem 1.25rem; border:none; border-radius:var(--border-radius-sm); background:var(--gradient-primary); color:#fff; font-weight:600; cursor:pointer;">Track</button>
+            </div>
+            
+            <div id="tracking-results-area" style="display:none; margin-top:2rem;">
+                <hr style="border:none; border-top:1px solid var(--card-border); margin-bottom:1.5rem;">
+                
+                <!-- Step tracker timeline -->
+                <div class="tracking-timeline" id="tracking-timeline">
+                    <!-- Loaded dynamically in app.js -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- 5. FLOATING CUSTOMER CARE SUPPORT WIDGET -->
+    <div class="chatbot-container" id="chatbot-container">
+        <!-- Chatbot Bubble -->
+        <button class="chatbot-bubble" id="chatbot-bubble" onclick="toggleChatbot()">
+            <i class="fas fa-headset"></i>
+            <span class="chatbot-tooltip">Customer Care Support</span>
+        </button>
+
+        <!-- Chat Window -->
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="chat-avatar"><i class="fas fa-headset"></i></div>
+                    <div>
+                        <h4 style="color:#fff;">DTC Customer Care</h4>
+                        <span>Support Team & Assistant</span>
+                    </div>
+                </div>
+                <button class="chat-close-btn" onclick="toggleChatbot()"><i class="fas fa-xmark"></i></button>
+            </div>
+            
+            <div class="chat-messages" id="chat-messages">
+                <div class="chat-message bot">
+                    <p>Hello! Welcome to Drisha Trading Company. I am your automated assistant representing Bablu Sharma. How can I help you today?</p>
+                </div>
+                <div class="chat-suggested-questions" id="chat-suggested">
+                    <button class="chat-suggest-btn" onclick="askChatbotQuestion('What hardware products do you sell?')">What products do you sell?</button>
+                    <button class="chat-suggest-btn" onclick="askChatbotQuestion('Where is Drisha Trading Company located?')">Where is your store located?</button>
+                    <button class="chat-suggest-btn" onclick="askChatbotQuestion('How can I contact Bablu Sharma?')">How can I contact you?</button>
+                    <button class="chat-suggest-btn" onclick="askChatbotQuestion('Do you offer B2B contractor discounts?')">What are the B2B discounts?</button>
+                    <button class="chat-suggest-btn" onclick="askChatbotQuestion('Do you provide solar energy setups?')">Do you offer solar energy?</button>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="chat-input-field" placeholder="Type a message..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+                <button class="chat-send-btn" onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main JavaScript File -->
+    <script src="app.js"></script>
+</body>
+</html>
